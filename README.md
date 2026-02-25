@@ -36,13 +36,28 @@ Certifique-se de ter o [Node.js](https://nodejs.org/) instalado (versão 18.x ou
    npm install
    ```
 
-3. **Inicie o servidor de desenvolvimento**:
+### Como Rodar (Local)
+1. Inicie o servidor de desenvolvimento:
    ```bash
    npm start
    ```
 
-4. **Acesse no navegador**:
-   O estúdio estará disponível em [http://localhost:3000](http://localhost:3000).
+### Como Rodar via Docker
+1. Certifique-se de ter o Docker instalado.
+2. Construa a imagem:
+   ```bash
+   docker build -t cognitops-studio .
+   ```
+3. Rode o container:
+   ```bash
+   docker run -p 3000:80 cognitops-studio
+   ```
+   *Ou use docker-compose:*
+   ```bash
+   docker-compose up --build
+   ```
+
+Acesse em: [http://localhost:3000](http://localhost:3000).
 
 ## 📁 Estrutura do Projeto
 
