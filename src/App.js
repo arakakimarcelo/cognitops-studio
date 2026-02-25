@@ -4,11 +4,12 @@ import {
   Bell, Search, User, Github,
   CheckCircle2, XCircle,
   Bot, Cpu, BarChart3, RotateCcw,
-  Calendar, Users, Kanban, TrendingUp, Target, Filter, ArrowUpRight, CheckSquare, Clock, Plus
+  Calendar, Users, Kanban, TrendingUp, Target, Filter, ArrowUpRight, CheckSquare, Clock, Plus, FileText, Layers,
+  MessageSquare, Wand2, Sparkles, Zap, HardDrive, List, Medal
 } from 'lucide-react';
 import {
   XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, AreaChart, Area,
-  BarChart, Bar, Cell, PieChart, Pie, LineChart, Line
+  BarChart, Bar, Cell, PieChart, Pie, LineChart, Line, Radar, RadarChart, PolarGrid, PolarAngleAxis, PolarRadiusAxis
 } from 'recharts';
 
 // --- MOCK DATA ---
@@ -87,6 +88,38 @@ const qualityParams = [
   { name: "Documentation", target: "All Public APIs", importance: "Low", icon: <Database size={16} className="text-orange-500" /> },
 ];
 
+const burnupData = [
+  { day: 'Dia 1', scope: 100, progress: 10, forecast: 10 },
+  { day: 'Dia 5', scope: 100, progress: 35, forecast: 35 },
+  { day: 'Dia 10', scope: 105, progress: 68, forecast: 68 },
+  { day: 'Dia 15', scope: 110, progress: null, forecast: 110 }, // Previsão
+];
+
+const techDebtData = [
+  { subject: 'Complexidade', A: 80, fullMark: 100 },
+  { subject: 'Cobertura', A: 65, fullMark: 100 },
+  { subject: 'Segurança', A: 90, fullMark: 100 },
+  { subject: 'Performance', A: 70, fullMark: 100 },
+  { subject: 'Acoplamento', A: 40, fullMark: 100 },
+];
+
+const ciTemplates = [
+  { id: 't1', name: 'Node.js Microservice', stack: 'JavaScript/TypeScript', description: 'Build, Lint, Jest, Docker' },
+  { id: 't2', name: 'Java Spring Cloud', stack: 'Java/Maven', description: 'Checkstyle, JUnit, Artifact Registry' },
+];
+
+const cdTemplates = [
+  { id: 't3', name: 'Blue/Green EKS', strategy: 'ArgoCD/Canary', description: 'Progressive Delivery para AWS' },
+  { id: 't4', name: 'Cloud Run Serverless', strategy: 'Direct Deploy', description: 'Imediato para Google Cloud' },
+];
+
+const maturityLeaderboard = [
+  { rank: 1, squad: "Alpha (Payments)", score: 98, tier: "Platinum", trend: "up", color: "text-blue-400" },
+  { rank: 2, squad: "Beta (Storefront)", score: 85, tier: "Gold", trend: "up", color: "text-yellow-500" },
+  { rank: 3, squad: "SRE (Infra)", score: 82, tier: "Gold", trend: "down", color: "text-zinc-400" },
+  { rank: 4, squad: "Gamma (Search)", score: 65, tier: "Silver", trend: "up", color: "text-orange-500" },
+];
+
 // --- MAIN COMPONENT ---
 
 export default function CognitopsStudio() {
@@ -138,6 +171,8 @@ export default function CognitopsStudio() {
           <NavItem icon={<ShieldCheck size={18} />} label="Quality Assurance" active={screen === 'quality'} onClick={() => setScreen('quality')} />
           <NavItem icon={<Bot size={18} />} label="Agents Hub" active={screen === 'agents'} onClick={() => setScreen('agents')} />
           <NavItem icon={<Github size={18} />} label="GitHub Sync" active={screen === 'github'} onClick={() => setScreen('github')} />
+          <NavItem icon={<FileText size={18} />} label="Tech Docs" disabled />
+          <NavItem icon={<Layers size={18} />} label="Serviços" disabled />
         </nav>
 
         <div className="p-4 bg-zinc-900/50 rounded-xl border border-zinc-800">
@@ -483,6 +518,64 @@ function ExecutiveMetricsView() {
           </div>
         </div>
       </div>
+
+      {/* Maturity Leaderboard - Transparency Requirement */}
+      <div className="bg-zinc-900/50 p-6 rounded-3xl border border-zinc-800 space-y-6">
+        <div className="flex items-center justify-between">
+          <div>
+            <h3 className="text-lg font-bold flex items-center space-x-2">
+              <Medal size={20} className="text-yellow-500" />
+              <span>Leaderboard de Maturidade (Transparência Global)</span>
+            </h3>
+            <p className="text-sm text-zinc-500">Ranking baseado em DORA Metrics, Qualidade e Engajamento Agêntico</p>
+          </div>
+          <button className="text-xs font-bold text-blue-500 hover:underline">Ver Critérios de Pontuação</button>
+        </div>
+
+        <div className="overflow-hidden rounded-2xl border border-zinc-800">
+          <table className="w-full text-left bg-zinc-950/30">
+            <thead>
+              <tr className="bg-zinc-900/50 text-[10px] uppercase font-bold text-zinc-500 tracking-widest">
+                <th className="px-6 py-4">Rank</th>
+                <th className="px-6 py-4">Squad / Produto</th>
+                <th className="px-6 py-4">Maturidade Score</th>
+                <th className="px-6 py-4">Selo de Excelência</th>
+                <th className="px-6 py-4">Tendência</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-zinc-800/50">
+              {maturityLeaderboard.map((item) => (
+                <tr key={item.rank} className="hover:bg-zinc-800/20 transition-colors">
+                  <td className="px-6 py-4 font-mono font-bold text-blue-500">#0{item.rank}</td>
+                  <td className="px-6 py-4 font-bold text-zinc-100">{item.squad}</td>
+                  <td className="px-6 py-4">
+                    <div className="flex items-center space-x-3">
+                      <div className="w-24 h-1.5 bg-zinc-800 rounded-full overflow-hidden">
+                        <div className="h-full bg-blue-600" style={{ width: `${item.score}%` }} />
+                      </div>
+                      <span className="text-xs font-bold text-zinc-300">{item.score}/100</span>
+                    </div>
+                  </td>
+                  <td className="px-6 py-4">
+                    <span className={`text-[10px] font-bold px-2 py-1 rounded-lg border flex items-center w-fit space-x-1 ${item.tier === 'Platinum' ? 'bg-blue-500/10 border-blue-500/20 text-blue-400' :
+                        item.tier === 'Gold' ? 'bg-yellow-500/10 border-yellow-500/20 text-yellow-500' :
+                          'bg-zinc-500/10 border-zinc-500/20 text-zinc-400'
+                      }`}>
+                      <Sparkles size={10} />
+                      <span>{item.tier}</span>
+                    </span>
+                  </td>
+                  <td className="px-6 py-4">
+                    <div className={item.trend === 'up' ? 'text-green-500' : 'text-red-500'}>
+                      <ArrowUpRight size={16} className={item.trend === 'down' ? 'rotate-90' : ''} />
+                    </div>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
     </div>
   );
 }
@@ -576,7 +669,7 @@ function AgentMetric({ label, value, color }) {
 }
 
 function ProjectsView({ backlog, isAiProcessing, onPrioritize }) {
-  const [activeTab, setActiveTab] = useState('board'); // board, backlog, schedule
+  const [activeTab, setActiveTab] = useState('board'); // board, backlog, schedule, reports
 
   return (
     <div className="space-y-8">
@@ -584,13 +677,103 @@ function ProjectsView({ backlog, isAiProcessing, onPrioritize }) {
         <TabButton label="Sprint Atual" active={activeTab === 'board'} onClick={() => setActiveTab('board')} />
         <TabButton label="Backlog IA" active={activeTab === 'backlog'} onClick={() => setActiveTab('backlog')} />
         <TabButton label="Agenda de Cerimônias" active={activeTab === 'schedule'} onClick={() => setActiveTab('schedule')} />
+        <TabButton label="Relatórios & Insights" active={activeTab === 'reports'} onClick={() => setActiveTab('reports')} />
       </div>
 
       <div className="animate-in fade-in duration-500">
         {activeTab === 'board' && <ProjectsBoardView />}
         {activeTab === 'backlog' && <BacklogView backlog={backlog} isAiProcessing={isAiProcessing} onPrioritize={onPrioritize} />}
         {activeTab === 'schedule' && <ScheduleView />}
+        {activeTab === 'reports' && <ReportsInsightsView />}
       </div>
+    </div>
+  );
+}
+
+function ReportsInsightsView() {
+  return (
+    <div className="max-w-6xl mx-auto space-y-10 pb-10">
+      <div className="grid grid-cols-2 gap-8">
+        {/* Manager Focus: Burnup */}
+        <div className="bg-zinc-900/50 p-6 rounded-3xl border border-zinc-800 space-y-6">
+          <div className="flex items-center justify-between">
+            <h3 className="text-lg font-bold flex items-center space-x-2">
+              <TrendingUp size={20} className="text-blue-500" />
+              <span>Predictive Burnup (Foco Business)</span>
+            </h3>
+            <span className="bg-blue-500/10 text-blue-500 text-[10px] font-bold px-2 py-0.5 rounded italic">IA Predicted</span>
+          </div>
+          <p className="text-sm text-zinc-500">Previsão baseada na velocidade real dos últimos 15 dias.</p>
+          <div className="h-64">
+            <ResponsiveContainer width="100%" height="100%">
+              <LineChart data={burnupData}>
+                <CartesianGrid strokeDasharray="3 3" stroke="#27272a" />
+                <XAxis dataKey="day" stroke="#71717a" fontSize={12} />
+                <YAxis stroke="#71717a" fontSize={12} />
+                <Tooltip contentStyle={{ backgroundColor: '#18181b', border: '1px solid #3f3f46' }} />
+                <Line type="stepAfter" dataKey="scope" stroke="#71717a" strokeWidth={2} dot={false} name="Escopo Total" />
+                <Line type="monotone" dataKey="progress" stroke="#3b82f6" strokeWidth={3} name="Progresso Real" />
+                <Line type="monotone" dataKey="forecast" stroke="#3b82f6" strokeDasharray="5 5" name="Previsão IA" />
+              </LineChart>
+            </ResponsiveContainer>
+          </div>
+          <div className="bg-zinc-950 p-4 rounded-xl border border-blue-500/20">
+            <div className="flex items-center space-x-2 text-blue-400 text-xs font-bold mb-1">
+              <Sparkles size={14} />
+              <span>Insight do Agent PO:</span>
+            </div>
+            <p className="text-[11px] text-zinc-400 italic font-medium">
+              "Com base no scope creep do Dia 10, prevejo um atraso de 2 dias na entrega da Feature #44. Recomendo despriorizar a tarefa de Doc se o prazo for crítico."
+            </p>
+          </div>
+        </div>
+
+        {/* Developer Focus: Debt & Health */}
+        <div className="bg-zinc-900/50 p-6 rounded-3xl border border-zinc-800 space-y-6">
+          <h3 className="text-lg font-bold flex items-center space-x-2">
+            <HardDrive size={20} className="text-purple-500" />
+            <span>Saúde Técnica & Débito (Foco Dev)</span>
+          </h3>
+          <p className="text-sm text-zinc-500">Correlação entre complexidade acadêmica e falhas.</p>
+          <div className="h-64 flex justify-center">
+            <ResponsiveContainer width="100%" height="100%">
+              <RadarChart cx="50%" cy="50%" outerRadius="80%" data={techDebtData}>
+                <PolarGrid stroke="#27272a" />
+                <PolarAngleAxis dataKey="subject" stroke="#71717a" fontSize={10} />
+                <PolarRadiusAxis angle={30} domain={[0, 100]} stroke="#27272a" />
+                <Radar name="Atual" dataKey="A" stroke="#a855f7" fill="#a855f7" fillOpacity={0.6} />
+                <Tooltip />
+              </RadarChart>
+            </ResponsiveContainer>
+          </div>
+          <div className="grid grid-cols-2 gap-4">
+            <MetricCard label="Complexidade Cognitiva" value="High (Avg 18)" change="+12%" color="text-red-500" />
+            <MetricCard label="Prob. de Incidente" value="Low (12%)" change="-5%" color="text-green-500" />
+          </div>
+        </div>
+      </div>
+
+      <div className="bg-red-500/5 border border-red-500/20 p-6 rounded-3xl">
+        <h4 className="text-red-500 font-bold mb-4 flex items-center space-x-2">
+          <Zap size={18} />
+          <span>Análise de Desperdício de Valor (Value Waste)</span>
+        </h4>
+        <div className="grid grid-cols-3 gap-6">
+          <WasteItem label="Overprocessing" value="14% das histórias" description="Refações causadas por refinamento incompleto." />
+          <WasteItem label="Waiting" value="22% lead time" description="Histórias paradas no Code Review." />
+          <WasteItem label="Motion" value="Low" description="Context switching controlado via Agents." />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function WasteItem({ label, value, description }) {
+  return (
+    <div className="space-y-1">
+      <span className="text-xs font-bold text-zinc-400 uppercase tracking-widest">{label}</span>
+      <div className="text-xl font-bold text-zinc-100">{value}</div>
+      <p className="text-[10px] text-zinc-500 leading-tight">{description}</p>
     </div>
   );
 }
@@ -735,93 +918,207 @@ function PolicyItem({ label, value }) {
 }
 
 function PipelineView({ state, onDeploySuccess, onDeployFail, onRollback }) {
+  const [view, setView] = useState('dashboard'); // dashboard, creator
+
+  const triggerDriftCheck = () => {
+    alert("Iniciando Drift Treatment... Consultando ArgoCD...");
+  };
+
+  if (view === 'creator') return <PipelineCreatorView onBack={() => setView('dashboard')} />;
+
   return (
-    <div className="max-w-5xl mx-auto space-y-8">
+    <div className="max-w-6xl mx-auto space-y-10 pb-10">
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-2xl font-bold">Pipeline de Entrega: payments-api</h2>
-          <p className="text-zinc-500">Fluxo GitOps Integrado (ArgoCD + Crossplane)</p>
+          <h2 className="text-2xl font-bold uppercase tracking-tight">GitOps & CI/CD Hub</h2>
+          <p className="text-zinc-500 font-medium">Provisionamento Declarativo e Monitoramento Conversacional</p>
         </div>
         <div className="flex space-x-3">
-          <button onClick={onDeploySuccess} className="bg-green-600/10 text-green-500 border border-green-500/20 hover:bg-green-600/20 px-4 py-2 rounded-lg text-sm font-medium">Simular Deploy Sucesso</button>
-          <button onClick={onDeployFail} className="bg-red-600/10 text-red-500 border border-red-500/20 hover:bg-red-600/20 px-4 py-2 rounded-lg text-sm font-medium">Simular Deploy Falha</button>
+          <button
+            onClick={() => setView('creator')}
+            className="bg-blue-600 hover:bg-blue-700 px-4 py-2 rounded-xl text-sm font-bold flex items-center space-x-2 shadow-lg shadow-blue-500/20"
+          >
+            <Wand2 size={18} />
+            <span>Novo Pipeline via IA</span>
+          </button>
         </div>
       </div>
 
-      {/* Visual Pipeline */}
-      <div className="flex items-center justify-between bg-zinc-900/50 p-12 rounded-3xl border border-zinc-800 relative">
-        <PipelineStage icon={<Cpu />} label="Build IA" status={state === 'building' ? 'active' : 'success'} />
-        <Connector />
-        <PipelineStage icon={<ShieldCheck />} label="QIC Analysis" status={state === 'building' ? 'pending' : 'success'} />
-        <Connector />
-        <PipelineStage
-          icon={<Github />}
-          label="GitOps Sync"
-          status={state === 'idle' ? 'pending' : (state === 'building' ? 'pending' : 'success')}
-        />
-        <Connector />
-        <PipelineStage
-          icon={<BarChart3 />}
-          label="Deploy Prod"
-          status={state === 'building' ? 'pending' : (state === 'failed' ? 'error' : (state === 'success' ? 'success' : 'pending'))}
-        />
-      </div>
+      <div className="grid grid-cols-3 gap-8">
+        {/* Templates Section */}
+        <div className="space-y-6">
+          <div className="bg-zinc-900/50 p-6 rounded-3xl border border-zinc-800">
+            <h3 className="text-sm font-bold text-zinc-400 uppercase tracking-widest mb-6 flex items-center space-x-2">
+              <Zap size={16} className="text-yellow-500" />
+              <span>Templates CI (Build)</span>
+            </h3>
+            <div className="space-y-4">
+              {ciTemplates.map(t => (
+                <div key={t.id} className="p-3 bg-zinc-950 border border-zinc-800 rounded-xl hover:border-zinc-700 transition-colors cursor-pointer group">
+                  <div className="flex justify-between items-start mb-1">
+                    <span className="text-xs font-bold text-zinc-100 group-hover:text-blue-400">{t.name}</span>
+                    <span className="text-[8px] bg-zinc-800 px-1 py-0.5 rounded uppercase text-zinc-500 font-bold tracking-tighter">Verified</span>
+                  </div>
+                  <p className="text-[10px] text-zinc-500 leading-tight">{t.description}</p>
+                </div>
+              ))}
+            </div>
+          </div>
 
-      {/* Status Log / Metrics */}
-      {state === 'success' && (
-        <div className="bg-green-500/10 border border-green-500/20 p-6 rounded-2xl animate-in fade-in slide-in-from-bottom-4 duration-500">
-          <div className="flex items-start space-x-4">
-            <CheckCircle2 className="text-green-500 mt-1" size={24} />
-            <div className="flex-1">
-              <h4 className="text-green-500 font-bold text-lg">Deploy Realizado com Sucesso (Nível Ouro)</h4>
-              <p className="text-zinc-400 text-sm mt-1">A aplicação foi sincronizada em 14 clusters via ArgoCD em 12s.</p>
-              <div className="grid grid-cols-3 gap-4 mt-4">
-                <div className="bg-zinc-900 p-3 rounded-lg border border-zinc-800">
-                  <span className="text-xs text-zinc-500 block uppercase">Latência P99</span>
-                  <span className="text-lg font-mono">142ms</span>
+          <div className="bg-zinc-900/50 p-6 rounded-3xl border border-zinc-800">
+            <h3 className="text-sm font-bold text-zinc-400 uppercase tracking-widest mb-6 flex items-center space-x-2">
+              <Repeat size={16} className="text-green-500" />
+              <span>Templates CD (Deploy)</span>
+            </h3>
+            <div className="space-y-4">
+              {cdTemplates.map(t => (
+                <div key={t.id} className="p-3 bg-zinc-950 border border-zinc-800 rounded-xl hover:border-zinc-700 transition-colors cursor-pointer group">
+                  <div className="flex justify-between items-start mb-1">
+                    <span className="text-xs font-bold text-zinc-100 group-hover:text-blue-400">{t.name}</span>
+                  </div>
+                  <p className="text-[10px] text-zinc-500 leading-tight">{t.description}</p>
                 </div>
-                <div className="bg-zinc-900 p-3 rounded-lg border border-zinc-800">
-                  <span className="text-xs text-zinc-500 block uppercase">Error Rate</span>
-                  <span className="text-lg font-mono text-green-500">0.00%</span>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        {/* Status Monitoring */}
+        <div className="col-span-2 space-y-6">
+          <div className="flex items-center justify-between px-2">
+            <h3 className="text-lg font-bold">payments-api: active-pipeline</h3>
+            <div className="flex space-x-2">
+              <button onClick={onDeploySuccess} className="bg-zinc-800 hover:bg-zinc-700 text-[10px] px-3 py-1 rounded-lg border border-zinc-700 font-bold uppercase">Simulate Success</button>
+              <button onClick={onDeployFail} className="bg-zinc-800 hover:bg-zinc-700 text-[10px] px-3 py-1 rounded-lg border border-zinc-700 font-bold uppercase text-red-400">Simulate Fail</button>
+            </div>
+          </div>
+
+          <div className="bg-zinc-900/50 p-10 rounded-3xl border border-zinc-800 flex items-center justify-between relative shadow-inner">
+            <PipelineStage icon={<Cpu />} label="Build IA" status={state === 'building' ? 'active' : 'success'} />
+            <Connector />
+            <PipelineStage icon={<ShieldCheck />} label="QIC Analysis" status={state === 'building' ? 'pending' : 'success'} />
+            <Connector />
+            <PipelineStage icon={<Github />} label="GitOps Sync" status={state === 'idle' ? 'pending' : (state === 'building' ? 'pending' : 'success')} />
+            <Connector />
+            <PipelineStage icon={<BarChart3 />} label="Deploy Prod" status={state === 'building' ? 'pending' : (state === 'failed' ? 'error' : (state === 'success' ? 'success' : 'pending'))} />
+          </div>
+
+          {state === 'success' && (
+            <div className="bg-green-500/10 border border-green-500/20 p-6 rounded-2xl animate-in fade-in slide-in-from-bottom-4 duration-500">
+              <div className="flex items-start space-x-4">
+                <CheckCircle2 className="text-green-500 mt-1" size={24} />
+                <div className="flex-1">
+                  <h4 className="text-green-500 font-bold text-lg">Deploy Saudável (ArgoCD Sync Ok)</h4>
+                  <p className="text-zinc-400 text-sm mt-1">Nenhum drift detectado. Ambiente estável em 14 clusters.</p>
                 </div>
-                <div className="bg-zinc-900 p-3 rounded-lg border border-zinc-800">
-                  <span className="text-xs text-zinc-500 block uppercase">Workers CPU</span>
-                  <span className="text-lg font-mono">12%</span>
+                <button onClick={triggerDriftCheck} className="text-[10px] font-bold uppercase bg-zinc-900 px-3 py-2 rounded-lg border border-zinc-800 hover:text-blue-400 transition-colors">Check Drift Now</button>
+              </div>
+            </div>
+          )}
+
+          {state === 'failed' && (
+            <div className="bg-red-500/10 border border-red-500/20 p-6 rounded-2xl">
+              <div className="flex items-start space-x-4">
+                <XCircle className="text-red-500 mt-1" size={24} />
+                <div className="flex-1">
+                  <h4 className="text-red-500 font-bold text-lg">Drift Detectado Pós-Deploy</h4>
+                  <p className="text-zinc-400 text-sm mt-1">Inconsistência identificada via ArgoCD. Auto-remediação sugerida.</p>
+                  <button onClick={onRollback} className="mt-4 bg-red-600 hover:bg-red-700 text-white px-6 py-2 rounded-lg flex items-center space-x-2 transition-all font-bold">
+                    <RotateCcw size={18} />
+                    <span>Auto-Rollback Conversacional</span>
+                  </button>
                 </div>
               </div>
             </div>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function PipelineCreatorView({ onBack }) {
+  const [messages, setMessages] = useState([
+    { role: 'bot', text: 'Olá! Sou o Núcleo de Intenção Cognitiva. Como posso ajudar com seu novo pipeline?' }
+  ]);
+  const [input, setInput] = useState('');
+  const [isProcessing, setIsProcessing] = useState(false);
+
+  const handleSend = () => {
+    if (!input.trim()) return;
+    const userMsg = input;
+    setMessages(prev => [...prev, { role: 'user', text: userMsg }]);
+    setInput('');
+    setIsProcessing(true);
+
+    setTimeout(() => {
+      let response = '';
+      if (userMsg.toLowerCase().includes('alpha')) {
+        response = '🚀 **Projeto "Alpha" Detectado.** \n\n' +
+          '• **Stack:** Node.js v20 (npm)\n' +
+          '• **Ação:** Configurando pipeline de testes (Jest) e linting (ESLint).\n' +
+          '• **Infra:** Criando conector com Amazon ECR (us-east-1) e Service Account no EKS.\n' +
+          '• **Resultado:** Primeiro artefato versionado gerado: `v1.0.0-build.1`.\n\n' +
+          'Sua esteira está **ativa** e rodando sem arquivos YAML manuais.';
+      } else {
+        response = 'Identificado: Repositório "payments-api". Stack: Java Microservice. Selecionando template EKS Blue/Green... Iniciando provisionamento via ArgoCD.';
+      }
+
+      setMessages(prev => [...prev, { role: 'bot', text: response }]);
+      setIsProcessing(false);
+    }, 2500);
+  };
+
+  return (
+    <div className="max-w-4xl mx-auto h-[70vh] flex flex-col bg-zinc-900 border border-zinc-800 rounded-3xl overflow-hidden shadow-2xl">
+      <div className="p-6 border-b border-zinc-800 flex justify-between items-center bg-zinc-950/50">
+        <div className="flex items-center space-x-3">
+          <div className="p-2 bg-blue-600 rounded-xl"><Wand2 size={20} className="text-white" /></div>
+          <div>
+            <h3 className="font-bold text-zinc-100">Criação Conversacional (Zero-YAML)</h3>
+            <p className="text-xs text-zinc-500">Intenção declarada via linguagem natural</p>
           </div>
         </div>
-      )}
+        <button onClick={onBack} className="text-xs text-zinc-500 hover:text-white font-bold uppercase tracking-widest">Sair</button>
+      </div>
 
-      {state === 'failed' && (
-        <div className="bg-red-500/10 border border-red-500/20 p-6 rounded-2xl">
-          <div className="flex items-start space-x-4">
-            <XCircle className="text-red-500 mt-1" size={24} />
-            <div className="flex-1">
-              <h4 className="text-red-500 font-bold text-lg">Anomalia Detectada em Produção</h4>
-              <p className="text-zinc-400 text-sm mt-1">Drift detectado pós-deploy. Taxa de erro subiu para 45%. O ArgoCD iniciou proteção.</p>
-              <button
-                onClick={onRollback}
-                className="mt-4 bg-red-600 hover:bg-red-700 text-white px-6 py-2 rounded-lg flex items-center space-x-2 transition-all font-bold"
-              >
-                <RotateCcw size={18} />
-                <span>Acionar Auto-Rollback Imediato</span>
-              </button>
+      <div className="flex-1 overflow-y-auto p-6 space-y-6">
+        {messages.map((m, i) => (
+          <div key={i} className={`flex ${m.role === 'user' ? 'justify-end' : 'justify-start'}`}>
+            <div className={`max-w-[80%] p-4 rounded-2xl flex space-x-3 ${m.role === 'user' ? 'bg-blue-600 text-white rounded-tr-none' : 'bg-zinc-800 text-zinc-200 rounded-tl-none border border-zinc-700'}`}>
+              {m.role === 'bot' && <Bot size={18} className="mt-1 text-blue-400 shrink-0" />}
+              <p className="text-sm leading-relaxed">{m.text}</p>
             </div>
           </div>
-        </div>
-      )}
-
-      {state === 'rollback' && (
-        <div className="bg-blue-500/10 border border-blue-500/20 p-6 rounded-2xl flex items-center space-x-4 animate-pulse">
-          <RotateCcw className="text-blue-500 animate-spin" size={24} />
-          <div>
-            <h4 className="text-blue-500 font-bold">Auto-Rollback em Curso...</h4>
-            <p className="text-zinc-400 text-sm italic">Revertendo para commit anterior estável (sha: 8f2d11b)...</p>
+        ))}
+        {isProcessing && (
+          <div className="flex justify-start">
+            <div className="bg-zinc-800 p-4 rounded-2xl rounded-tl-none border border-zinc-700 flex items-center space-x-2">
+              <Sparkles size={16} className="animate-pulse text-blue-400" />
+              <span className="text-xs text-zinc-500 italic font-mono">Realizando Auto-Discovery da Stack...</span>
+            </div>
           </div>
+        )}
+      </div>
+
+      <div className="p-6 bg-zinc-950/50 border-t border-zinc-800">
+        <div className="bg-zinc-900 border border-zinc-800 rounded-2xl flex items-center px-4 py-3 focus-within:ring-2 ring-blue-500/20 transition-all">
+          <input
+            value={input}
+            onChange={e => setInput(e.target.value)}
+            onKeyPress={e => e.key === 'Enter' && handleSend()}
+            placeholder="Ex: 'Quero criar um pipeline de build para o repo core-payments'..."
+            className="bg-transparent flex-1 outline-none text-sm text-zinc-200 placeholder:text-zinc-600"
+          />
+          <button onClick={handleSend} className="p-2 bg-blue-600 rounded-xl text-white hover:bg-blue-500 transition-colors">
+            <MessageSquare size={18} />
+          </button>
         </div>
-      )}
+        <div className="mt-3 flex space-x-4 justify-center">
+          <span className="text-[10px] text-zinc-600 flex items-center space-x-1"><CheckCircle2 size={12} /> <span>Security Policies OK</span></span>
+          <span className="text-[10px] text-zinc-600 flex items-center space-x-1"><Zap size={12} /> <span>Smart Cache Enabled</span></span>
+        </div>
+      </div>
     </div>
   );
 }
@@ -949,15 +1246,27 @@ function GithubMockView({ onMerge }) {
 
 // --- UI ATOMS ---
 
-function NavItem({ icon, label, active, onClick }) {
+function NavItem({ icon, label, active, onClick, disabled }) {
   return (
     <div
-      onClick={onClick}
-      className={`flex items-center space-x-3 px-3 py-2 rounded-lg cursor-pointer transition-all ${active ? 'bg-blue-600/10 text-blue-500 border border-blue-500/20' : 'text-zinc-400 hover:bg-zinc-900 hover:text-white'
+      onClick={disabled ? undefined : onClick}
+      className={`flex items-center justify-between px-3 py-2 rounded-lg transition-all ${disabled
+        ? 'opacity-30 cursor-not-allowed grayscale'
+        : 'cursor-pointer'
+        } ${active
+          ? 'bg-blue-600/10 text-blue-500 border border-blue-500/20'
+          : disabled ? 'text-zinc-600' : 'text-zinc-400 hover:bg-zinc-900 hover:text-white'
         }`}
     >
-      {icon}
-      <span className="text-sm font-medium">{label}</span>
+      <div className="flex items-center space-x-3">
+        {icon}
+        <span className="text-sm font-medium">{label}</span>
+      </div>
+      {disabled && (
+        <span className="text-[8px] font-bold uppercase tracking-tighter bg-zinc-800 text-zinc-500 px-1.5 py-0.5 rounded border border-zinc-700/50">
+          Soon
+        </span>
+      )}
     </div>
   );
 }
